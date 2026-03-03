@@ -55,6 +55,15 @@ class TipSelector extends StatelessWidget {
               runSpacing: 10,
               children: presetTips.map((tip) {
                 final isSelected = selectedTip == tip;
+                String emoji = '';
+                String label = '';
+                
+                if (tip == 10) { emoji = '😡'; label = 'Bad'; }
+                else if (tip == 15) { emoji = '😐'; label = 'Okay'; }
+                else if (tip == 18) { emoji = '🙂'; label = 'Good'; }
+                else if (tip == 20) { emoji = '😍'; label = 'Great'; }
+                else if (tip == 25) { emoji = '🤩'; label = 'Excellent'; }
+                
                 return AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
                   child: Material(
@@ -64,8 +73,8 @@ class TipSelector extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 14,
+                          horizontal: 16,
+                          vertical: 12,
                         ),
                         decoration: BoxDecoration(
                           gradient: isSelected ? AppTheme.primaryGradient : null,
@@ -73,6 +82,9 @@ class TipSelector extends StatelessWidget {
                               ? null 
                               : (isDark ? Colors.grey.shade800 : Colors.grey.shade100),
                           borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: isSelected ? Colors.transparent : Colors.transparent,
+                          ),
                           boxShadow: isSelected
                               ? [
                                   BoxShadow(
@@ -83,15 +95,24 @@ class TipSelector extends StatelessWidget {
                                 ]
                               : null,
                         ),
-                        child: Text(
-                          '${tip.toInt()}%',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            color: isSelected 
-                                ? Colors.white 
-                                : (isDark ? Colors.white70 : Colors.black87),
-                          ),
+                        child: Column(
+                          children: [
+                            Text(
+                              emoji,
+                              style: const TextStyle(fontSize: 24),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              '${tip.toInt()}%',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: isSelected 
+                                    ? Colors.white 
+                                    : (isDark ? Colors.white70 : Colors.black87),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
